@@ -48,10 +48,11 @@ Cons
 ## Allow quantifiers anywhere, and interpret them as if they were at the top of the formula
 
 Pros
-* ...
+* quantifiers would be treated as triples in the sense that the position they occur does not matter
 
 Cons
 * this forces parsers to re-evaluate all the previously parsed triples once a quantifier is encountered
+* this could cause confusion for implementers
 
 ## Allow quantifiers anywhere, and treat differently the triples before the quantifier and those after it
 
@@ -71,3 +72,21 @@ Turtle (and its derived syntaxes) is designed in such a way that concatenating t
 The same will not be true of N3. The same IRI can be considered as a constant in one file, and a quantfied variable in another file. Depending on the order of the concatenation (and the option chosen for handling quantifiers), the resulting concatenation may change the semantics of the constant IRI, or yield an invalid N3 file.
 
 It also means that copy-pasting a piece of an N3 file into another N3 file must be done with caution.
+
+# Add variable name-space declaration
+
+Another option to address the problems above could be to explicitly declare a namespace as variable namespace. Instead of 
+
+@prefix ex: <http://www.example.org#>.
+
+we could allow something like
+
+@var  ex: <http://www.example.org#>.
+
+in order to indicate that we will use the indicated namespace for our variables. 
+
+Pros
+* makes it easier to detect conflicts for example between concatenate files (the same prefix should not be declared as normmal prefix and as var prefix at the same time)
+
+Cons
+* adds more complexity to the language
