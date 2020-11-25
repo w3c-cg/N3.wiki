@@ -60,3 +60,4 @@ Other types of datatype casting will take place as defined in [XPath](https://ww
 [_Speaking for myself here; supporting all these casting operations would really increases the complexity of implementing builtins. But I suppose it's unavoidable._]
 
 Comments from the google doc:
+(gregg) There's a useful chart in https://www.w3.org/TR/xpath-functions/#casting-from-primitive-to-primitive, a subset of which is in SPARQL (https://www.w3.org/TR/sparql11-query/#FunctionMapping), also describing IRIs.
