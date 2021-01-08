@@ -59,6 +59,14 @@ Below, we consider the case where an input value has an `xs:string` datatype tha
 Other types of datatype casting will take place as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting).
 [_Speaking for myself here; supporting all these casting operations would really increases the complexity of implementing builtins. But I suppose it's unavoidable._]
 
+[[gk – This is what I have defined in a PR for `string:concatenation`:
+
+> Resources are turned into strings using by casting to xsd:string
+as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting-to-string)
+along with additional rules defined for [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/#FunctionMapping).
+
+]]
+
 Comments from the google doc:
 
 (gregg) There's a useful chart in https://www.w3.org/TR/xpath-functions/#casting-from-primitive-to-primitive, a subset of which is in SPARQL (https://www.w3.org/TR/sparql11-query/#FunctionMapping), also describing IRIs.
