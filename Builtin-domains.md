@@ -2,6 +2,8 @@
 
 An N3 builtin is identified by an IRI, and occurs in the predicate position of a statement. 
 
+### Arguments
+
 An N3 builtin operates on its **arguments**. These arguments are often the subject and object of the builtin statement. For instance (arguments are prefixed with `$a`):
 
 * `math:lessThan` results in a true statement if the subject is less than the object. Hence, its arguments, `$a_1` and `$a_2`, are derived from the builtin statement as follows: `$a_1 math:lessThan $a_2`.
@@ -10,15 +12,29 @@ Arguments can also be a more complex "deconstruction" of the subject and/or obje
 
 * `math:sum` calculates the sum of a list of numbers. In this case, the subject is deconstructed into its constituent elements, which serve as arguments together with the object. In particular, its arguments, `$a_1 .. $a_n` and `$a_n`, are defined from the builtin statement as follows: `($a_1 .. $a_n) math:sum $a_s`
 
-If an argument is concrete (i.e., not an unbound variable), it serves as an **input argument**. Else, i.e., if an argument is an unbound variable, then it serves an **output argument**.
+If an argument is concrete (i.e., not an unbound variable), it serves as an **input argument**. Else, i.e., if an argument is an unbound variable, then it serves an **output argument**. From now on, we will refer to an N3 builtin's input arguments as **inputs**, and output arguments as **outputs**.
 
-If an N3 builtin **only has input arguments**, then the builtin will check the truthfulness of the statement. For instance, in the statement `(2 1) math:sum 3`, the builtin `math:sum` will check whether `2 + 1 = 3`. 
+An N3 builtin does not necessarily have a single, fixed output ; it depends on which argument is given as an unbound variable. For instance, both `35 math:cos ?x` and `35 math:cos ?x` are perfectly valid builtin statements; in the first case, the `math:cos` of 35 will be calculated; in the second case, the inverse operation (`math:acos`) for 0.57 will be calculated.
 
-If an N3 builtin **has an output argument**, then the builtin will calculate a value for the output so as to ensure the truthfulness of the builtin statement. For instance, given `(2 1) math:sum ?s`, the system should calculate value `3` for output argument `?s`; or given `(?x 2) math:sum 3`, the system should calculate value `1` for output argument `?x`. (Alternatively, this could be seen as applying a basic graph pattern on the builtin’s "theory box", i.e., set of all possible truthful builtin statements, which is often infinite. In the first example above, it would include `(2 1) math:sum 3`.)
+### Builtin processes
 
-Hence, an N3 builtin often does not have a single, fixed output ; it depends on which argument is given as an unbound variable.
+The following processes take place for builtin statements:
 
-From now on, we will refer to an N3 builtin's input arguments as **inputs**, and output arguments as **outputs**.
+* If an N3 builtin **only has inputs** then the builtin will check the truthfulness of the statement. For instance, in the statement `(2 1) math:sum 3`, the builtin `math:sum` will check whether `2 + 1 = 3`. 
+
+* If an N3 builtin **has one or more outputs**, then the builtin will either 
+  * check the truthfulness of the statement, or
+  * calculate a value for the output arguments so as to ensure the truthfulness. 
+
+For example, given `(2 1) math:sum ?s`, the system will calculate value `3` for output argument `?s`. Alternatively, given `(?a 1) math:sum ?s` the system returns true - since there are infinite numbers of sums that match this pattern. 
+
+#### Builtin theory box
+
+These cases can be more conveniently be seen as a _restrained basic graph pattern search_ on the builtin’s "theory box", i.e., set of all truthful builtin statements. 
+
+In the first example, the theory box includes `(2 1) math:sum 3` that clearly matches the concrete graph pattern `(2 1) math:sum 3` as well as the parametrized pattern `(2 1) math:sum ?s`. The same theory box includes an infinite number of statements matching the pattern `(?a 1) math:sum ?s`. Instead of calculating these infinite numbers of values, the builtin will simply acknowledge the truthfulness of the statement (i.e., results exist but we're not returning them!).
+
+This "theory box search" is _restrained_ in several ways. Firstly, for all builtins, it will never calculate an infinite amount of values for output arguments. Secondly, there are builtin-specific constraints that avoid intractable calculations as well as some common-sense constraints that weigh utility vs. implementation difficulty.
 
 
 ## Input and output domains
