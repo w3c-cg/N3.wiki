@@ -14,7 +14,7 @@ Arguments can also be a more complex "deconstruction" of the subject and/or obje
 
 If an argument is concrete (i.e., not an unbound variable), it serves as an **input argument**. Else, i.e., if an argument is an unbound variable, then it serves an **output argument**. From now on, we will refer to an N3 builtin's input arguments as **inputs**, and output arguments as **outputs**.
 
-An N3 builtin does not necessarily have a single, fixed output ; it depends on which argument is given as an unbound variable. For instance, both `35 math:cos ?x` and `35 math:cos ?x` are perfectly valid builtin statements; in the first case, the `math:cos` of 35 will be calculated; in the second case, the inverse operation (`math:acos`) for 0.57 will be calculated.
+An N3 builtin does not necessarily have a single, fixed output ; it depends on which argument is given as an unbound variable. For instance, both `35 math:cos ?x` and `?x math:cos 35` are perfectly valid builtin statements; in the first case, the `math:cos` of 35 will be calculated; in the second case, the inverse operation (`math:acos`) for 0.57 will be calculated.
 
 ## Input and output domains
 
