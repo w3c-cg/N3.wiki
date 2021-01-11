@@ -41,27 +41,26 @@ This "theory box search" is _restrained_ in several ways. Firstly, for all built
 
 Each N3 builtin has an expected datatype for each of its arguments, called the **argument domain** (or simply **domain**). If the datatype of an argument value, called the **value datatype**, does not match the argument domain, it may be possible to cast the value's datatype to, or substitute it for, the domain datatype. 
 
-If the value datatype and domain datatype do not match, and no casting or substitution is possible, the builtin statement will be considered false. This is in line with the regular behavior of "incorrect" builtin statements (see XX).
+If the value datatype and domain datatype do not match, and no casting or substitution is possible, the builtin statement will be considered false.
 
 ### Numeric datatype promotion and substitution
 
 If the _numeric value datatype_ does not match the _argument domain_, it may be possible to promote or substitute the numeric value datatype:
 
-**Numeric type promotion**: A numeric value datatype [that is derived](https://www.w3.org/TR/xmlschema-2/#dt-derived) from the argument domain can be promoted to the latter datatype (e.g., `xs:integer` is derived from `xs:decimal`). This is done by casting the original value to the required datatype. This kind of promotion may cause loss of precision [_can it? if the required type has a higher precision?_].
+**Numeric type promotion**: A numeric value datatype [that is derived](https://www.w3.org/TR/xmlschema-2/#dt-derived) from the domain datatype can be promoted to the latter (e.g., `xs:integer` is derived from `xs:decimal`). This is done by casting the original value to the required datatype. This kind of promotion may cause loss of precision [_can it? if the required type has a higher precision?_].
 
-Even if there is no direct derivation relation between the value datatype and domain, the following numeric type promotions can take place:
+Even if there is no direct derivation relation between the value and domain datatype, the following numeric type promotions can take place:
 
 * A value of type `xs:float` (or any type derived from `xs:float`) can be promoted to type `xs:double`. The result is an `xs:double` value that is the same as the original value. 
 * A value of type `xs:decimal` (or any type derived from `xs:decimal`) can be promoted to either of the types `xs:float` or `xs:double`. 
 
-**Numeric type substitution**: If all values have the same numeric datatype, and this datatype is derived from the domain (e.g., `xs:integer` is derived from `xs:decimal`), then the values can be used without any casting. I.e., subtype substitution does not change the actual datatype of these values. This substituted numeric datatype will also apply to the builtin's output, if any. For example, if two `xs:integer` values are used where `xs:decimal` domains are expected, then the values retain their datatype as `xs:integer` ; the builtin's output (if any) will also have datatype `xs:integer`.
+**Numeric type substitution**: If all _values_ have the same numeric datatype, and this datatype is derived from the domain datatype (e.g., `xs:integer` is derived from `xs:decimal`), then the values can be used without any casting. For example, if two `xs:integer` values are used for inputs where `xs:decimal` domains are expected, then the values retain their datatype as `xs:integer`. The substituted numeric datatype will also apply to the builtin's output, if any. In the above example, in case there is a builtin output with `xs:decimal` datatype, any calculated value will also be assigned datatype `xs:integer`.
 
-**Builtins operating on any numeric type**: given an N3 builtin (e.g., `math:sum`) that operates on values of any numeric type (`xs:numeric`, the domain of `xs:double`, `xs:float`, and `xs:decimal`), this builtin can be applied if all value datatypes can be converted into a numeric datatype that is the first type in the ordered list `(xs:integer, xs:decimal, xs:float, xs:double)`. At this point, we can rely on _numeric type substitution_ to do the rest. For instance:
+**Builtins operating on any numeric type**: some N3 builtins (e.g., `math:sum`) operate on values of any numeric type (i.e., `xs:numeric`, the domain of `xs:double`, `xs:float`, and `xs:decimal`), i.e., their concrete input values may present any combination of numeric types. In that case,  the builtin can only be applied if all value datatypes can be _promoted_ into a common numeric datatype in the ordered list `(xs:integer, xs:decimal, xs:float, xs:double)`. At this point, we rely on _numeric type substitution_. For instance:
 
-* Given two values with type `xs:integer`, this datatype will be substituted for `xs:numeric`. If the builtin has an output, then this output will also have datatype `xs:integer`.
+* Given two value datatypes `xs:integer` and `xs:decimal`, the `xs:integer` value will be promoted to `xs:decimal` as described above. At that point, the two `xs:decimal` datatypes can be substituted for `xs:numeric`, as above. If the builtin has an output, then the calculated value for this output will also have datatype `xs:decimal`.
 
-* Given two value datatypes `xs:integer` and `xs:decimal`, the `xs:integer` value will be promoted to `xs:decimal`. (At that point, the two `xs:integer` datatypes can be substituted for `xs:numeric`, as above.) If the builtin has an output, then this output will also have datatype `xs:decimal`.
-
+* Given two values with type `xs:integer`, this datatype will simply be substituted for `xs:numeric`. If the builtin has an output, then the calculated value for the output will also have datatype `xs:integer`.
 
 ### Other kinds of datatype casting. 
 If the non-numeric _value datatype_ does not match the _argument domain_, it may be possible to cast the value datatype to the domain. 
