@@ -16,32 +16,11 @@ If an argument is concrete (i.e., not an unbound variable), it serves as an **in
 
 An N3 builtin does not necessarily have a single, fixed output ; it depends on which argument is given as an unbound variable. For instance, both `35 math:cos ?x` and `35 math:cos ?x` are perfectly valid builtin statements; in the first case, the `math:cos` of 35 will be calculated; in the second case, the inverse operation (`math:acos`) for 0.57 will be calculated.
 
-### Builtin processes
-
-The following processes take place for builtin statements:
-
-* If an N3 builtin **only has inputs** then the builtin will check the truthfulness of the statement. For instance, in the statement `(2 1) math:sum 3`, the builtin `math:sum` will check whether `2 + 1 = 3`. 
-
-* If an N3 builtin **has one or more outputs**, then the builtin will either 
-  * check the truthfulness of the statement, or
-  * calculate a value for the output arguments so as to ensure the truthfulness. 
-
-For example, given `(2 1) math:sum ?s`, the system will calculate value `3` for output argument `?s`. Alternatively, given `(?a 1) math:sum ?s` the system returns true - since there are infinite numbers of sums that match this pattern. 
-
-#### Builtin theory box
-
-These cases can be more conveniently be seen as a _restrained basic graph pattern search_ on the builtin’s "theory box", i.e., set of all truthful builtin statements. 
-
-In the first example, the theory box includes `(2 1) math:sum 3` that clearly matches the concrete graph pattern `(2 1) math:sum 3` as well as the parametrized pattern `(2 1) math:sum ?s`. The same theory box includes an infinite number of statements matching the pattern `(?a 1) math:sum ?s`. Instead of calculating these infinite numbers of values, the builtin will simply acknowledge the truthfulness of the statement (i.e., results exist but we're not returning them!).
-
-This "theory box search" is _restrained_ in several ways. Firstly, for all builtins, it will never calculate an infinite amount of values for output arguments. Secondly, there are builtin-specific constraints that avoid intractable calculations as well as some common-sense constraints that weigh utility vs. implementation difficulty.
-
-
 ## Input and output domains
 
 Each N3 builtin has an expected datatype for each of its arguments, called the **argument domain** (or simply **domain**). If the datatype of an argument value, called the **value datatype**, does not match the argument domain, it may be possible to cast the value's datatype to, or substitute it for, the domain datatype. 
 
-If the value datatype and domain datatype do not match, and no casting or substitution is possible, the builtin statement will be considered false.
+If the value datatype and domain datatype do not match, and no casting or substitution is possible, the builtin statement will be considered false (see [Builtin processes](#builtin_processes)).
 
 ### Numeric datatype promotion and substitution
 
@@ -89,3 +68,28 @@ along with additional rules defined for [SPARQL 1.1](https://www.w3.org/TR/sparq
 Comments from the google doc:
 
 (gregg) There's a useful chart in https://www.w3.org/TR/xpath-functions/#casting-from-primitive-to-primitive, a subset of which is in SPARQL (https://www.w3.org/TR/sparql11-query/#FunctionMapping), also describing IRIs.
+
+
+## <a name="builtin_processes">Builtin processes</a>
+
+The following processes take place for builtin statements:
+
+* If an N3 builtin **only has inputs** then the builtin will check the truthfulness of the statement. For instance, in the statement `(2 1) math:sum 3`, the builtin `math:sum` will check whether `2 + 1 = 3`. 
+
+* If an N3 builtin **has one or more outputs**, then the builtin will either 
+  * check the truthfulness of the statement, or
+  * calculate one or more values for the output arguments so as to ensure the truthfulness. 
+
+For example:
+* Given `(2 1) math:sum ?s`, the system will calculate value `3` for output `?s` 
+* Given `(?a 1) math:sum ?s`, the system returns true - since there are infinite numbers of sums that match this pattern
+* Given `(1 "a" 3) list:member ?m`, the system will calculate three values for output `?m`, namely 1, "a" and 3
+
+### Builtin theory box
+
+These cases can be more conveniently be seen as a _restrained basic graph pattern search_ on the builtin’s "theory box", i.e., set of all truthful builtin statements. 
+
+In the first example, the theory box includes `(2 1) math:sum 3` that clearly matches the concrete graph pattern `(2 1) math:sum 3` as well as the parametrized pattern `(2 1) math:sum ?s`. The same theory box includes an infinite number of statements matching the pattern `(?a 1) math:sum ?s`. Instead of calculating these infinite numbers of values, the builtin will simply acknowledge the truthfulness of the statement (i.e., results exist but we're not returning them!).
+
+This "theory box search" is _restrained_ in several ways. Firstly, for all builtins, it will never calculate an infinite amount of values for output arguments. Secondly, there are builtin-specific constraints that avoid intractable calculations as well as some common-sense constraints that weigh utility vs. implementation difficulty.
+
