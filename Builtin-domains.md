@@ -63,13 +63,17 @@ Even if there is no direct derivation relation between the value and domain data
 * Given two values with type `xs:integer`, this datatype will simply be substituted for `xs:numeric`. If the builtin has an output, then the calculated value for the output will also have datatype `xs:integer`.
 
 ### Other kinds of datatype casting. 
-If the non-numeric _value datatype_ does not match the _argument domain_, it may be possible to cast the value datatype to the domain. 
+If the non-numeric _value datatype_ does not match the _argument domain_, it may be possible to cast the value datatype to the domain datatype. 
 
-Below, we consider the case where an input value has an `xs:string` datatype that does not match the expected domain. A literal will be considered a "string" when it has an `xs:string` datatype, due to the absence of a datatype, or an explicit `xs:string` datatype; or a `rdf:langString` datatype, due to the presence of a language tag.
+#### String
 
-**Casting from string**: if an input value has an `xs:string` datatype that does not match the domain, it may be possible to cast the string to the domain datatype, as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting-from-strings). The given string will be mapped to a value of the domain datatype as defined in [XML Schema 2](https://www.w3.org/TR/xmlschema-2/). The resulting string must be a valid lexical form for the domain datatype.
+A literal will be considered a "string" when it has an `xs:string` datatype, due to the absence of a datatype, an explicit `xs:string` datatype; or a `rdf:langString` datatype, due to the presence of a language tag.
 
-**Casting to string**: if an input value is an IRI, or any kind of literal (incl. type `xs:anyUri` or its derivations), and the domain is `xs:string`, the value will be cast to a string as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting-to-string). 
+**Casting from string**: if an input value has an `xs:string` datatype that does not match the domain, it may be possible to cast the string to the domain datatype, as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting-from-strings). The given string will be mapped to a value of the domain datatype as defined in [XML Schema 2](https://www.w3.org/TR/xmlschema-2/). The resulting value representation must be a valid lexical form for the domain datatype.
+
+**Casting to string**: if an input value is an IRI, or any kind of literal (incl. type `xs:anyUri` or its derivations), and the domain is `xs:string`, then the value will be cast to a string as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting-to-string). 
+
+#### Other datatypes
 
 Other types of datatype casting will take place as defined in [XPath](https://www.w3.org/TR/xpath-functions/#casting).
 [_Speaking for myself here; supporting all these casting operations would really increases the complexity of implementing builtins. But I suppose it's unavoidable._]
